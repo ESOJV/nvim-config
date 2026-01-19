@@ -1,108 +1,10 @@
---[[
-
-=====================================================================
-==================== READ THIS BEFORE CONTINUING ====================
-=====================================================================
-========                                    .-----.          ========
-========         .----------------------.   | === |          ========
-========         |.-""""""""""""""""""-.|   |-----|          ========
-========         ||                    ||   | === |          ========
-========         ||   KICKSTART.NVIM   ||   |-----|          ========
-========         ||                    ||   | === |          ========
-========         ||                    ||   |-----|          ========
-========         ||:Tutor              ||   |:::::|          ========
-========         |'-..................-'|   |____o|          ========
-========         `"")----------------(""`   ___________      ========
-========        /::::::::::|  |::::::::::\  \ no mouse \     ========
-========       /:::========|  |==hjkl==:::\  \ required \    ========
-========      '""""""""""""'  '""""""""""""'  '""""""""""'   ========
-========                                                     ========
-=====================================================================
-=====================================================================
-
-What is Kickstart?
-
-  Kickstart.nvim is *not* a distribution.
-
-  Kickstart.nvim is a starting point for your own configuration.
-    The goal is that you can read every line of code, top-to-bottom, understand
-    what your configuration is doing, and modify it to suit your needs.
-
-    Once you've done that, you can start exploring, configuring and tinkering to
-    make Neovim your own! That might mean leaving Kickstart just the way it is for a while
-    or immediately breaking it into modular pieces. It's up to you!
-
-    If you don't know anything about Lua, I recommend taking some time to read through
-    a guide. One possible example which will only take 10-15 minutes:
-      - https://learnxinyminutes.com/docs/lua/
-
-    After understanding a bit more about Lua, you can use `:help lua-guide` as a
-    reference for how Neovim integrates Lua.
-    - :help lua-guide
-    - (or HTML version): https://neovim.io/doc/user/lua-guide.html
-
-Kickstart Guide:
-
-  TODO: The very first thing you should do is to run the command `:Tutor` in Neovim.
-
-    If you don't know what this means, type the following:
-      - <escape key>
-      - :
-      - Tutor
-      - <enter key>
-
-    (If you already know the Neovim basics, you can skip this step.)
-
-  Once you've completed that, you can continue working through **AND READING** the rest
-  of the kickstart init.lua.
-
-  Next, run AND READ `:help`.
-    This will open up a help window with some basic information
-    about reading, navigating and searching the builtin help documentation.
-
-    This should be the first place you go to look when you're stuck or confused
-    with something. It's one of my favorite Neovim features.
-
-    MOST IMPORTANTLY, we provide a keymap "<space>sh" to [s]earch the [h]elp documentation,
-    which is very useful when you're not exactly sure of what you're looking for.
-
-  I have left several `:help X` comments throughout the init.lua
-    These are hints about where to find more information about the relevant settings,
-    plugins or Neovim features used in Kickstart.
-
-   NOTE: Look for lines like this
-
-    Throughout the file. These are for you, the reader, to help you understand what is happening.
-    Feel free to delete them once you know what you're doing, but they should serve as a guide
-    for when you are first encountering a few different constructs in your Neovim config.
-
-If you experience any errors while trying to install kickstart, run `:checkhealth` for more info.
-
-I hope you enjoy your Neovim journey,
-- TJ
-
-P.S. You can delete this when you're done too. It's your config now! :)
---]]
-
--- Set <space> as the leader key
--- See `:help mapleader`
---  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
--- Set to true if you have a Nerd Font installed and selected in the terminal
-vim.g.have_nerd_font = false
+vim.g.have_nerd_font = true
 
--- [[ Setting options ]]
--- See `:help vim.o`
--- NOTE: You can change these options as you wish!
---  For more options, you can see `:help option-list`
-
--- Make line numbers default
 vim.o.number = true
--- You can also add relative line numbers, to help with jumping.
---  Experiment for yourself to see if you like it!
--- vim.o.relativenumber = true
+vim.o.relativenumber = true
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
@@ -127,7 +29,6 @@ vim.o.undofile = true
 -- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
 vim.o.ignorecase = true
 vim.o.smartcase = true
-
 -- Keep signcolumn on by default
 vim.o.signcolumn = 'yes'
 
@@ -149,7 +50,7 @@ vim.o.splitbelow = true
 --  It is very similar to `vim.o` but offers an interface for conveniently interacting with tables.
 --   See `:help lua-options`
 --   and `:help lua-options-guide`
-vim.o.list = true
+vim.o.list = false
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- Preview substitutions live, as you type!
@@ -157,7 +58,6 @@ vim.o.inccommand = 'split'
 
 -- Show which line your cursor is on
 vim.o.cursorline = true
-
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.o.scrolloff = 10
 
@@ -174,30 +74,144 @@ vim.o.confirm = true
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 -- Diagnostic keymaps
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Persistence' })
+vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'goes to previous diagnostic' })
+vim.keymap.set('n', 'd]', vim.diagnostic.goto_next, { desc = 'goes to previous diagnostic' })
 
--- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
--- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
--- is not what someone will guess without a bit more experience.
---
--- NOTE: This won't work in all terminal emulators/tmux/etc. Try your own mapping
--- or just use <C-\><C-n> to exit terminal mode
+-- Exit terminal
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
--- TIP: Disable arrow keys in normal mode
--- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
--- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
--- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
--- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
-
--- Keybinds to make split navigation easier.
---  Use CTRL+<hjkl> to switch between windows
---
---  See `:help wincmd` for a list of all window commands
+--Terminal focus
 vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
 vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+
+-- Netrw file explorer
+vim.keymap.set('n', '<leader>rw', vim.cmd.Ex, { desc = 'Open net[RW] file explorer' })
+
+-- Terminal opening shortcuts
+vim.keymap.set('n', '<leader>vt', function()
+  vim.cmd 'vsplit'
+  vim.cmd 'terminal'
+  vim.cmd 'startinsert'
+end, { desc = '[V]ertical [T]erminal' })
+vim.keymap.set('n', '<leader>ht', function()
+  vim.cmd 'split'
+  vim.cmd 'terminal'
+  vim.cmd 'startinsert'
+end, { desc = '[H]orizontal [T]erminal' })
+
+-- ============================================================================
+-- PANE/SPLIT CREATION
+-- ============================================================================
+-- New vertical pane with empty buffer (neovim)
+vim.keymap.set('n', '<leader>nvv', '<cmd>vsplit<CR>', { desc = '[N]ew [V]ertical [V]im pane' })
+
+-- New horizontal pane with empty buffer (neovim)
+vim.keymap.set('n', '<leader>nvh', '<cmd>split<CR>', { desc = '[N]ew [V]im [H]orizontal pane' })
+
+-- New vertical shell pane (right)
+vim.keymap.set('n', '<leader>nsv', function()
+  vim.cmd 'vsplit'
+  vim.cmd 'terminal'
+  vim.cmd 'startinsert'
+end, { desc = '[N]ew [S]hell [V]ertical' })
+
+-- New horizontal shell pane (bottom)
+vim.keymap.set('n', '<leader>nsh', function()
+  vim.cmd 'split'
+  vim.cmd 'terminal'
+  vim.cmd 'startinsert'
+end, { desc = '[N]ew [S]hell [H]orizontal' })
+
+-- ============================================================================
+-- TAB CREATION
+-- ============================================================================
+-- New tab with shell
+vim.keymap.set('n', '<leader>nts', function()
+  vim.cmd 'tabnew'
+  vim.cmd 'terminal'
+  vim.cmd 'startinsert'
+end, { desc = '[N]ew [T]ab [S]hell' })
+
+-- New tab with Claude Code
+vim.keymap.set('n', '<leader>nta', function()
+  vim.cmd 'tabnew'
+  vim.cmd 'terminal claude'
+  vim.api.nvim_buf_set_name(0, 'Claude')
+  vim.cmd 'startinsert'
+end, { desc = '[N]ew [T]ab [A]I Claude' })
+
+-- New Tab with editor
+vim.keymap.set('n', '<leader>ntv', function()
+  vim.cmd 'tabnew'
+  vim.api.nvim_buf_set_name(0, 'Claude')
+  vim.cmd 'startinsert'
+end, { desc = '[N]ew [T]ab [V]im' })
+
+-- ============================================================================
+-- TAB MOVEMENT
+-- ============================================================================
+-- Move tab right (next tab, wraps around)
+vim.keymap.set('n', '<leader>tl', '<cmd>tabnext<CR>', { desc = '[T]ab [L]eft (next)' })
+
+-- Move tab left (previous tab, wraps around)
+vim.keymap.set('n', '<leader>th', '<cmd>tabprevious<CR>', { desc = '[T]ab [H] (previous)' })
+
+-- Go to tab by number (1-9)
+for i = 1, 9 do
+  vim.keymap.set('n', '<leader>' .. i, '<cmd>tabn ' .. i .. '<CR>', { desc = 'Go to tab ' .. i })
+end
+
+-- ============================================================================
+-- SMART CLOSE (buffer, window, or tab)
+-- ============================================================================
+-- Smart close: closes buffer if multiple exist, otherwise closes window/tab
+vim.keymap.set('n', '<leader>x', function()
+  local buffers = vim.fn.len(vim.fn.getbufinfo { buflisted = 1 })
+  local tabs = vim.fn.tabpagenr '$'
+  local is_terminal = vim.bo.buftype == 'terminal'
+
+  -- Temporarily disable confirm to avoid prompts
+  local old_confirm = vim.o.confirm
+  vim.o.confirm = false
+
+  if buffers > 1 then
+    -- Multiple buffers: close current buffer (force for terminals)
+    vim.cmd(is_terminal and 'bdelete!' or 'bdelete')
+  elseif tabs > 1 then
+    -- Multiple tabs but single buffer: close tab
+    vim.cmd 'tabclose'
+  else
+    -- Single buffer and single tab: quit (force for terminals)
+    vim.cmd(is_terminal and 'quit!' or 'quit')
+  end
+
+  vim.o.confirm = old_confirm
+end, { desc = 'Smart close (buffer/tab/quit)' })
+
+-- Force close (discard unsaved changes)
+vim.keymap.set('n', '<leader>X', function()
+  local buffers = vim.fn.len(vim.fn.getbufinfo { buflisted = 1 })
+  local tabs = vim.fn.tabpagenr '$'
+
+  if buffers > 1 then
+    vim.cmd 'bdelete!'
+  elseif tabs > 1 then
+    vim.cmd 'tabclose!'
+  else
+    vim.cmd 'quit!'
+  end
+end, { desc = 'Force close (discard changes)' })
+
+-- ============================================================================
+-- PANE MOVEMENT IN TERMINAL MODE (so <C-hjkl> works inside terminals)
+-- ============================================================================
+vim.keymap.set('t', '<C-h>', '<C-\\><C-n><C-w>h', { desc = 'Move focus left (terminal)' })
+vim.keymap.set('t', '<C-j>', '<C-\\><C-n><C-w>j', { desc = 'Move focus down (terminal)' })
+vim.keymap.set('t', '<C-k>', '<C-\\><C-n><C-w>k', { desc = 'Move focus up (terminal)' })
+vim.keymap.set('t', '<C-l>', '<C-\\><C-n><C-w>l', { desc = 'Move focus right (terminal)' })
 
 -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
 -- vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
@@ -205,12 +219,40 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 -- vim.keymap.set("n", "<C-S-j>", "<C-w>J", { desc = "Move window to the lower" })
 -- vim.keymap.set("n", "<C-S-k>", "<C-w>K", { desc = "Move window to the upper" })
 
--- [[ Basic Autocommands ]]
---  See `:help lua-guide-autocommands`
+-- ============================================================================
+-- CODE RUNNER
+-- ============================================================================
+local runners = {
+  go = 'go run %',
+  python = 'python3 %',
+  javascript = 'node %',
+  typescript = 'ts-node %',
+  lua = 'lua %',
+  rust = 'cargo run',
+  c = 'gcc % -o /tmp/a.out && /tmp/a.out',
+  cpp = 'g++ % -o /tmp/a.out && /tmp/a.out',
+}
 
--- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
+vim.keymap.set('n', '<leader>nr', function()
+  local ft = vim.bo.filetype
+  local cmd = runners[ft]
+  if cmd then
+    vim.cmd 'write'
+    vim.cmd('10split | terminal ' .. cmd)
+  else
+    print('No runner for filetype: ' .. ft)
+  end
+end, { desc = '[N]ew [R]unner' })
+
+-- Close terminal easily with q
+vim.api.nvim_create_autocmd('TermOpen', {
+  callback = function()
+    vim.keymap.set('n', 'q', '<cmd>close<cr>', { buffer = true })
+  end,
+})
+
+-- [[ Basic Autocommands ]]
+
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
@@ -219,8 +261,15 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+-- Auto-enter insert mode when switching to a terminal buffer
+vim.api.nvim_create_autocmd({ 'BufEnter', 'WinEnter' }, {
+  pattern = 'term://*',
+  callback = function()
+    vim.cmd 'startinsert'
+  end,
+})
+
 -- [[ Install `lazy.nvim` plugin manager ]]
---    See `:help lazy.nvim.txt` or https://github.com/folke/lazy.nvim for more info
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local lazyrepo = 'https://github.com/folke/lazy.nvim.git'
@@ -248,7 +297,7 @@ rtp:prepend(lazypath)
 require('lazy').setup({
   -- NOTE: Plugins can be added with a link (or for a github repo: 'owner/repo' link).
   'NMAC427/guess-indent.nvim', -- Detect tabstop and shiftwidth automatically
-
+  'prichrd/netrw.nvim', -- better looking net rw
   -- NOTE: Plugins can also be added by using a table,
   -- with the first argument being the link and the following
   -- keys can be used to configure plugin behavior/loading/etc.
@@ -435,7 +484,7 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>sd', builtin.diagnostics, { desc = '[S]earch [D]iagnostics' })
       vim.keymap.set('n', '<leader>sr', builtin.resume, { desc = '[S]earch [R]esume' })
       vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
-      vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
+      vim.keymap.set('n', '<leader><leader>', builtin.find_files, { desc = '[ ] Find files in cwd' })
 
       -- Slightly advanced example of overriding default behavior and theme
       vim.keymap.set('n', '<leader>/', function()
@@ -553,13 +602,13 @@ require('lazy').setup({
           -- Jump to the definition of the word under your cursor.
           --  This is where a variable was first declared, or where a function is defined, etc.
           --  To jump back, press <C-t>.
-          map('grd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
+          map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
 
           -- WARN: This is not Goto Definition, this is Goto Declaration.
           --  For example, in C this would take you to the header.
           map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
-          -- Fuzzy find all the symbols in your current document.
+          -- Fuzzy finds all the symbols in your current document.
           --  Symbols are things like variables, functions, types, etc.
           map('gO', require('telescope.builtin').lsp_document_symbols, 'Open Document Symbols')
 
@@ -671,16 +720,10 @@ require('lazy').setup({
       --  - settings (table): Override the default settings passed when initializing the server.
       --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
       local servers = {
-        -- clangd = {},
-        -- gopls = {},
+        clangd = {},
+        gopls = {},
         -- pyright = {},
         -- rust_analyzer = {},
-        -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
-        --
-        -- Some languages (like typescript) have entire language plugins that can be useful:
-        --    https://github.com/pmizio/typescript-tools.nvim
-        --
-        -- But for many setups, the LSP (`ts_ls`) will work just fine
         -- ts_ls = {},
         --
 
@@ -690,14 +733,17 @@ require('lazy').setup({
           -- capabilities = {},
           settings = {
             Lua = {
+              diagnostics = {
+                globals = { 'vim' },
+              },
               completion = {
                 callSnippet = 'Replace',
               },
-              -- You can toggle below to ignore Lua_LS's noisy `missing-fields` warnings
-              -- diagnostics = { disable = { 'missing-fields' } },
             },
           },
         },
+
+        vimls = {},
       }
 
       -- Ensure the servers and tools above are installed
@@ -901,6 +947,35 @@ require('lazy').setup({
   -- Highlight todo, notes, etc in comments
   { 'folke/todo-comments.nvim', event = 'VimEnter', dependencies = { 'nvim-lua/plenary.nvim' }, opts = { signs = false } },
 
+  { -- Session management
+    'folke/persistence.nvim',
+    event = 'VimEnter',
+    opts = {},
+    keys = {
+      {
+        '<leader>qs',
+        function()
+          require('persistence').load()
+        end,
+        desc = 'Restore session for cwd',
+      },
+      {
+        '<leader>ql',
+        function()
+          require('persistence').load { last = true }
+        end,
+        desc = 'Restore last session',
+      },
+      {
+        '<leader>qd',
+        function()
+          require('persistence').stop()
+        end,
+        desc = "Don't save current session",
+      },
+    },
+  },
+
   { -- Collection of various small independent plugins/modules
     'echasnovski/mini.nvim',
     config = function()
@@ -941,27 +1016,8 @@ require('lazy').setup({
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
-    main = 'nvim-treesitter.configs', -- Sets main module to use for opts
-    -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
-    opts = {
-      ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
-      -- Autoinstall languages that are not installed
-      auto_install = true,
-      highlight = {
-        enable = true,
-        -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-        --  If you are experiencing weird indenting issues, add the language to
-        --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-        additional_vim_regex_highlighting = { 'ruby' },
-      },
-      indent = { enable = true, disable = { 'ruby' } },
-    },
-    -- There are additional nvim-treesitter modules that you can use to interact
-    -- with nvim-treesitter. You should go explore a few and see what interests you:
-    --
-    --    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
-    --    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
-    --    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
+    -- Treesitter highlighting is enabled by default in Neovim 0.10+
+    -- Install parsers with :TSInstall <language> (e.g., :TSInstall python)
   },
 
   -- The following comments only work if you have downloaded the kickstart repo, not just copy pasted the
@@ -992,8 +1048,6 @@ require('lazy').setup({
   -- you can continue same window with `<space>sr` which resumes last telescope search
 }, {
   ui = {
-    -- If you are using a Nerd Font: set icons to an empty table which will use the
-    -- default lazy.nvim defined Nerd Font icons, otherwise define a unicode icons table
     icons = vim.g.have_nerd_font and {} or {
       cmd = '⌘',
       config = '🛠',
